@@ -27,6 +27,18 @@ const Navbar = () => {
                             Home
                         </Link>
                         <Link
+                            to="/all-villages-weather"
+                            className="hover:text-blue-200 transition-colors font-medium"
+                        >
+                            Live Weather
+                        </Link>
+                        <Link
+                            to="/weather-map"
+                            className="hover:text-blue-200 transition-colors font-medium"
+                        >
+                            Risk Map
+                        </Link>
+                        <Link
                             to="/selection"
                             className="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
                         >
@@ -57,6 +69,20 @@ const Navbar = () => {
                             className="px-4 py-2 hover:bg-white/10 rounded-lg transition-colors font-medium"
                         >
                             Home
+                        </Link>
+                        <Link
+                            to="/all-villages-weather"
+                            onClick={toggleMenu}
+                            className="px-4 py-2 hover:bg-white/10 rounded-lg transition-colors font-medium"
+                        >
+                            Live Weather
+                        </Link>
+                        <Link
+                            to="/weather-map"
+                            onClick={toggleMenu}
+                            className="px-4 py-2 hover:bg-white/10 rounded-lg transition-colors font-medium"
+                        >
+                            Risk Map
                         </Link>
                         <Link
                             to="/selection"

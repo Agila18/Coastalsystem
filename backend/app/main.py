@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app import models
 from app.database import engine
-from app.api import villages, risk_assessment, predictions, locations, risk
+from app.api import villages, risk_assessment, predictions, locations, risk, weather
 
 # Create database tables
 models.Base.metadata.create_all(bind=engine)
@@ -28,6 +28,7 @@ app.add_middleware(
 app.include_router(locations.router, prefix="/api", tags=["Locations"])
 app.include_router(risk.router, prefix="/api/risk", tags=["Risk Analysis"])
 app.include_router(predictions.router, prefix="/api/predictions", tags=["Predictions"])
+app.include_router(weather.router, prefix="/api/weather", tags=["Weather"])
 
 # Legacy/Specific routers if needed, or deprecate/merge
 app.include_router(villages.router, prefix="/api/villages-legacy", tags=["Villages (Legacy)"]) 

@@ -17,6 +17,8 @@ class VillageBase(BaseModel):
     code: str
     latitude: float
     longitude: float
+    district: Optional[str] = None
+    state: Optional[str] = None
 
 class EnvironmentalDataBase(BaseModel):
     date: date

@@ -21,7 +21,7 @@ class District(Base):
     code = Column(String, index=True)
 
     state = relationship("State", back_populates="districts")
-    villages = relationship("Village", back_populates="district")
+    villages = relationship("Village", back_populates="district_rel")
 
 class Village(Base):
     __tablename__ = "villages"
@@ -32,8 +32,10 @@ class Village(Base):
     code = Column(String, unique=True, index=True)
     latitude = Column(Float)
     longitude = Column(Float)
+    district = Column(String)  # Denormalized for easier access
+    state = Column(String)     # Denormalized for easier access
 
-    district = relationship("District", back_populates="villages")
+    district_rel = relationship("District", back_populates="villages")
     environmental_data = relationship("EnvironmentalData", back_populates="village")
     settlement_data = relationship("SettlementData", back_populates="village")
     risk_assessments = relationship("RiskAssessment", back_populates="village")

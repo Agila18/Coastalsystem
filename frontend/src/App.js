@@ -11,6 +11,8 @@ const SelectionPage = lazy(() => import('./pages/SelectionPage'));
 const RiskDashboard = lazy(() => import('./pages/RiskDashboard'));
 const PredictionModule = lazy(() => import('./pages/PredictionModule'));
 const SafetyModule = lazy(() => import('./pages/SafetyModule'));
+const AllVillagesWeather = lazy(() => import('./pages/AllVillagesWeather'));
+const WeatherMapPage = lazy(() => import('./pages/WeatherMapPage'));
 
 const PageWrapper = ({ children }) => (
     <motion.div
@@ -33,6 +35,8 @@ const AnimatedRoutes = () => {
                 <Route path="/dashboard/:villageId" element={<PageWrapper><RiskDashboard /></PageWrapper>} />
                 <Route path="/predictions/:villageId" element={<PageWrapper><PredictionModule /></PageWrapper>} />
                 <Route path="/safety/:villageId" element={<PageWrapper><SafetyModule /></PageWrapper>} />
+                <Route path="/all-villages-weather" element={<PageWrapper><AllVillagesWeather /></PageWrapper>} />
+                <Route path="/weather-map" element={<PageWrapper><WeatherMapPage /></PageWrapper>} />
             </Routes>
         </AnimatePresence>
     );
